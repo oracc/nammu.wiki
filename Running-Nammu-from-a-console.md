@@ -1,4 +1,4 @@
-This is a bit of a hack but 
+This is a bit of a hack but if you start `jython` from  nammu/python and run. (Ensuring that pyoracc, ply and mako are installed) you can interact with nammu from the console. Currently at least the images for buttons are not loaded correctly
 
 
 ```
