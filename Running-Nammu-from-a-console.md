@@ -14,7 +14,7 @@ from python.nammu.controller.NammuController import NammuController
 a = NammuController()
 ```
 
-Resolves it correctly. But you need to put a blank __init__.py file in the python folder to make it importable
+Resolves it correctly. But you need to put a blank `__init__.py` file in the python folder to make it importable
 
 
 You can now interact with Nammu via the a object. 
