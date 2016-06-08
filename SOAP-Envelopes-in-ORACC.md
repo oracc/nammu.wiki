@@ -1,4 +1,4 @@
-The following SOAP envelope contains a Body element following the specifications given by the ORACC server. It has:
+The following SOAP envelope contains a `Body` element following the specifications given by the ORACC server. It has:
 
 * `<osc-data:key>atf</osc-data:key>`: `atf` is the command the server is expecting to validate the attached ATF file.
 * `<osc-data:key>cams/gkab</osc-data:key>`: `cams/gkab` is the project the ATF belongs to. It is extracted by Nammu from the ATF text "#project" line.
