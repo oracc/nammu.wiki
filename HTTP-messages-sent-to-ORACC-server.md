@@ -148,3 +148,15 @@ Content-ID: <id2>
 <encoded zipped file containing request.log, oracc.log and autolem.atf>
 --==boundary==--
 ```
+
+At the end of step 6, Nammu unzips the attachment and prints out the contents of:
+
+* oracc.log
+* request.log
+
+This will guide the user on how to fix the validation errors of their ATF text.
+
+If it was a lemmatisation, it'll also include the lemmatised version of the ATF sent, which will be displayed in Nammu's text area:
+
+* filename_autolem.atf
+
