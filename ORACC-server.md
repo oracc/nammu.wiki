@@ -15,3 +15,7 @@ The ORACC server is a SOAP server, and it's permanently listening for new SOAP r
 ## SOAP Envelope
  * Structured information embedded in the HTTP POST sent to the ORACC server is contained inside a [SOAP Envelope](http://www.w3schools.com/xml/xml_soap.asp). See an ORACC example [here](SOAP Envelopes in ORACC).
 
+## HTTP messages 
+ * See more on the format of the HTTP message sent to the ORACC server [here](HTTP messages sent to ORACC server).
+
+
