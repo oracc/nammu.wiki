@@ -65,9 +65,39 @@ Content-Transfer-Encoding: binary
 --==========boundary========--
 ```
 
-3.
+2. Response from server containing the request id: 
 
  ```xml
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://www.w3.org/2003/05/soap-envelope" xmlns:SOAP-ENC="http://www.w3.org/2003/05/soap-encoding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xop="http://www.w3.org/2004/08/xop/include" xmlns:xmime5="http://www.w3.org/2005/05/xmlmime" xmlns:osc-data="http://oracc.org/wsdl/ows.xsd" xmlns:osc-meth="http://oracc.org/wsdl/ows.wsdl">
+<SOAP-ENV:Body>
+    <osc-meth:RequestResponse>
+        <osc-data:keys>
+            <osc-data:key>9eju0U</osc-data:key>
+        </osc-data:keys>
+        <osc-data:data/>
+    </osc-meth:RequestResponse>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+```
+
+
+3. HTTP GET request to ask the server if it's done yet with our `request_id` `9eju0U`:
+
+```
+http://oracc.museum.upenn.edu/p/9eju0U
+```
+
+
+4. We wait until the response from the HTTP GET is a `done` string. Could also be `err_stat` which indicates there's an error, or `run` which indicates it is still working on it.
+
+5. Once we know the validation/lemmatisation is ready, send HTTP POST requesting the validation error messages or the lemmatised file:
+
+ ```
+'Host': 'http://oracc.museum.upenn.edu:8085'
+'Content-Transfer-Encoding': '7bit'
+'MIME-Version': '1.0'
+'Content-Type': 'application/soap+xml'
+
             <SOAP-ENV:Envelope
                 xmlns:SOAP-ENV="http://www.w3.org/2003/05/soap-envelope"
                 xmlns:SOAP-ENC="http://www.w3.org/2003/05/soap-encoding"
@@ -85,4 +115,36 @@ Content-Transfer-Encoding: binary
                     </osc-meth:Response>
                 </SOAP-ENV:Body>
             </SOAP-ENV:Envelope>
+```
+
+6. The server will return another HTTP POST message
+
+ ```
+--==boundary==
+Content-Type: application/xop+xml; charset=utf-8; type="application/soap+xml"
+Content-Transfer-Encoding: binary
+Content-ID: <SOAP-ENV:Envelope>
+
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://www.w3.org/2003/05/soap-envelope" xmlns:SOAP-ENC="http://www.w3.org/2003/05/soap-encoding" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xop="http://www.w3.org/2004/08/xop/include" xmlns:xmime5="http://www.w3.org/2005/05/xmlmime" xmlns:osc-data="http://oracc.org/wsdl/ows.xsd" xmlns:osc-meth="http://oracc.org/wsdl/ows.wsdl">
+<SOAP-ENV:Body>
+    <osc-meth:ResponseResponse>
+        <osc-data:keys>
+            <osc-data:key>done</osc-data:key>
+        </osc-data:keys>
+        <osc-data:data>
+            <osc-data:item xmime5:contentType="*/*">
+            <xop:Include href="cid:id2"/>
+        </osc-data:item>
+    </osc-data:data>
+</osc-meth:ResponseResponse>
+</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
+--== boundary==
+Content-Type: */*
+Content-Transfer-Encoding: binary
+Content-ID: <id2>
+
+<encoded zipped file containing request.log, oracc.log and autolem.atf>
+--==boundary==--
 ```
