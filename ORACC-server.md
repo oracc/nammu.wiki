@@ -10,4 +10,4 @@ SOAP (Simple Object Access Protocol) is a protocol specification for exchanging 
 The ORACC server is a SOAP server, and it's permanently listening for new SOAP requests coming from clients like Nammu. The type of requests Nammu does at the moment are for lemmatising and validating ATF files, although the server provides with more functionality which Nammu will consume in future stages of development. 
 
 ## Asynchronous communication
-See the steps followed during the ATF validation/lemmatisation [here](SOAP_steps).
+See the steps followed during the ATF validation/lemmatisation [here](SOAP Asynch Communication Steps).
