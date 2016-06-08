@@ -83,7 +83,7 @@ Content-Transfer-Encoding: binary
 
 3. HTTP GET request to ask the server if it's done yet with our `request_id` `9eju0U`:
 
-```
+ ```
 http://oracc.museum.upenn.edu/p/9eju0U
 ```
 
