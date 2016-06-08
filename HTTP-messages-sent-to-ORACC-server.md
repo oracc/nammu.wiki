@@ -19,6 +19,12 @@ Looking at the steps described in the section [SOAP Asynch Communication Steps](
 1. HTTP POST containing the encoded ATF file as well as a SOAP Envelope describing what command we want to run and what project if belongs to. 
 
  ```
+Connection': 'close'
+'Host': 'http://oracc.museum.upenn.edu:8085'
+'MIME-Version': '1.0'
+'Content-Length': '2779'
+'Content-Type': 'multipart/related; charset="utf-8"; type="application/xop+xml"; start="<SOAP-ENV:Envelope>"; start-info="application/soap+xml"; boundary="==========boundary========"'
+--==========boundary========
 MIME-Version: 1.0
 Content-ID: <SOAP-ENV:Envelope>
 Content-Transfer-Encoding: binary
@@ -55,17 +61,7 @@ MIME-Version: 1.0
 Content-ID: <request_zip>
 Content-Transfer-Encoding: binary
 
-PxvÇHñI¹Úo00atf/belsunu.atfT_OãFf?Å@ìæ¥P (±ÐqATOZÇK¼³Ö»Ü!à¡èt_¡R ¯´ç6OýðI:»IÞÝC-ËÞÙýÍÌofù¤T*ã
-                                                                                                           ?Àþî¬o®Ais,eö3ë«ôé(ÿv0¤Y¤ê´) Ã¡óÁÉU=ÉuÎ@
-E£)ÒÈ¢3&sFHÙº½Ên©ê¼öºpÁ¿òÐÞ{¼þ½ÇëP1                                                                                                               ÞÏböB2¢*!
-ÔIy<»ÊÚXJa¢5EmeRÞ>¬º,AÎÅ e u[B*xåÅè*¼¯6J³ç;[ýx}í
-                                  34Y
-                                        gTòLç TåpIP,W0Örå,'¤ê._9ÍÎP)}A
-                                                                          Z
-                                                                           aË­VgrS®7¹A¯
-ßÚ­>ïêp¤-Ía´3,Ïp×'"S¬>~Aeñ0pÝ]Ø®v`Û"ÛrÚ=[§»7Ë´;-ÀîÞäæâKGrg¨¯®fH¸xª'XmRÔ¬ìú¶F¦rOñ¬Rù÷/CD¬ÐÏFi&áñ'w}t7]~ï°Äm1t-ðÞyX¾ïM%»0wæi½áÉÃý:è2Ù×ò<Üý,_ÏÅóc.GTidÉÿ³%dñz~hQyloßÎÔÃýï4¨2®»Tæ_8öÒT+ì]I£)B¾w¥f>À	\¶zn«w	mÃýëWÏ¿4²e+;ðÚ^sÙ~/¡Õk
-                                                                                                        íùx¬¡`9gÅÆÙ
-                                                                                                                    ®÷äk¯0Q Xä7ÄYRiT$¤!Ù´ç`¶GÈ5JR§TñLÀJ¦,ëéèy8-~ÂÎêÚSßC¡	ÀIqmÚò*µwåwèÝÐp	·U¿çK];^ö;¼§9FwM¾Mp Ë5kx¤UoÕ«¥~Ã2X©©§kºå-nºY6=S®<hêþáMxnåð§)DÌ²Ö5Ý×c®´x£1JM@öâ~&·9²=lêAÑ!³ú±ä¢ÏVrH¨]K*¦ð4"ú/ùN²É>ÞtÌÎåÌ{BqåÈ]$ÔÂ¬)¬³#³-á¿M´AÂ¾Tºä_PxvÇHñI¹Úo00atf/belsunu.atfPK?
+<Encoded ATF file>
 --==========boundary========--
 ```
 
@@ -86,7 +82,6 @@ E£)ÒÈ¢3&sFHÙº½Ên©ê¼öºpÁ¿òÐÞ{¼þ½ÇëP1                
                         <osc-data:keys>
                             <osc-data:key>9eju0U</osc-data:key>
                         </osc-data:keys>
-
                     </osc-meth:Response>
                 </SOAP-ENV:Body>
             </SOAP-ENV:Envelope>
