@@ -8,7 +8,7 @@ The communication with the SOAP server occurs in an asynchronous way, meaning th
 ![SOAP2](https://raw.githubusercontent.com/oracc/nammu/master/doc/diagrams/soap/soap2.png)
 
 3. Nammu receives the `request_id` and asks the ORACC server via HTTP GET if the process associated to that `request_id` is done. Nammu will keep on doing this until the server is done, there's an error in the server or it times out. 
-![SOAP3](https://raw.githubusercontent.com/oracc/nammu/documentation/master/doc/diagrams/soap/soap3.png)
+![SOAP3](https://raw.githubusercontent.com/oracc/nammu/master/doc/diagrams/soap/soap3.png)
 
 4. When the server is done, it returns a `done` string to the client.
 ![SOAP4](https://raw.githubusercontent.com/oracc/nammu/master/doc/diagrams/soap/soap4.png)
