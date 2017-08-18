@@ -20,7 +20,7 @@ nammu.atfAreaController.view.editArea.text = 'Here you can insert your text to r
 
 Depending on your environment, you may also need to set the `JYTHONPATH` environment variable to point to the compiled java class files:
 ```
-export JYTHONPATH=$HOME/nammu/resources/lib
+export JYTHONPATH=$HOME/<nammu root directory>/resources/lib
 ```
 
 This command can be added to your `.bashrc` file to save having to set it every time you want to run nammu.
