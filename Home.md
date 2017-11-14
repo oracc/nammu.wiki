@@ -5,5 +5,5 @@ In this wiki you can find some useful information about how to contribute to sof
     * Structure of [[HTTP messages sent to ORACC server]].
     * Structure of [[SOAP Envelopes in ORACC]].
 
-* Useful instructions to [[Running Nammu from a console]]
+* Useful instructions to [[Run Nammu from a console]]
 
