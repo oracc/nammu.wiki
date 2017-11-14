@@ -6,4 +6,4 @@ In this wiki you can find some useful information about how to contribute to sof
     * Structure of [[SOAP Envelopes in ORACC]].
 
 * Useful instructions to [[Run Nammu from a console]]
-
+* Some info about a funny bug: [[Reversed text bug]]
