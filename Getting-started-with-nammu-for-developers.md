@@ -27,13 +27,13 @@ The environment variable `WORKON_HOME` should point to a directory of your choic
 
 Open a new shell or source your shell's init script to make sure the settings above take effect.  You can now create a virtual environment with the command
 ```shell
-$ mkvirtualenv -p jython --no-pip nammu
+$ mkvirtualenv -p jython --no-pip --system-site-packages nammu
 ```
 The `-p` option is to select `jython` as the Python interpreter.  The last argument, `nammu` in this example, is the name of the virtual environment.  New versions of pip, a Python package manager, won't work with Jython 2.7.0, thus with the option `--no-pip` we tell virtualenv to not use system's default pip.  Then, create a symbolic link of Jython's pip into the `bin` directory of our virtual environment: identify where system jython executable is installed (e.g., `/opt/jython2.7.0/bin/jython`), in the same directory there should be the `pip` executable (e.g., `/opt/jython2.7.0/bin/pip`), and you can create the link with the command
 ```shell
 $ ln -s /opt/jython2.7.0/bin/pip "WORKON_HOME/nammu/bin/."
 ```
-where `nammu` is the name of the environment you created before.
+where `nammu` is the name of the environment you created before.  The option `--system-site-packages` is needed because `pip` will install packages into the global Jython installation, this option makes packages installed system-wide will be available inside the environment.
 
 Activate the environment, if it wasn't activated automatically, with the command
 ```shell
@@ -43,6 +43,8 @@ and install the required Python packages with
 ```shell
 $ pip install -r requirements.txt
 ```
+**Note**: `pip` will install packages into the system-wide Jython installation, depending on where this is, you might need super-user rights to run `pip`.
+
 The last step is to compile the Java classes: create the directory where they will be installed into (it's the same directory that you added to the `JYTHONPATH` environment variable)
 ```shell
 mkdir /path/to/nammu/resources/lib
