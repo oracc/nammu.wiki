@@ -43,7 +43,7 @@ and install the required Python packages with
 ```shell
 $ pip install -r requirements.txt
 ```
-**Note**: `pip` will install packages into the system-wide Jython installation, depending on where this is, you might need super-user rights to run `pip`.
+**Note**: `pip` will install packages into the system-wide Jython installation, depending on where this is, you might need super-user rights to install packages there.
 
 The last step is to compile the Java classes: create the directory where they will be installed into (it's the same directory that you added to the `JYTHONPATH` environment variable)
 ```shell
