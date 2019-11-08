@@ -47,10 +47,21 @@ $ pip install -r requirements.txt
 
 The last step is to compile the Java classes: create the directory where they will be installed into (it's the same directory that you added to the `JYTHONPATH` environment variable)
 ```shell
-mkdir /path/to/nammu/resources/lib
+$ mkdir /path/to/nammu/resources/lib
 ```
 and compile the classes with
 ```shell
-javac -d /path/to/nammu/resources/lib /path/to/nammu/src/main/java/uk/ac/ucl/rc/development/oracc/ext/*.java
+$ javac -d /path/to/nammu/resources/lib /path/to/nammu/src/main/java/uk/ac/ucl/rc/development/oracc/ext/*.java
 ```
 If everything went well, you should be able to [[run Nammu from a console]].
+
+## Testing Nammu
+
+Nammu uses [`pytests`](https://docs.pytest.org/en/latest/) to make sure that it's behaving as expected.  To run the test locally issue the command from the top-directory of this repository:
+```shell
+$ pytest python/nammu/test
+```
+
+Nammu is also connected to [Travis CI](https://travis-ci.org/oracc/nammu) which automatically runs the tests for every commit pushed to the remote repository and every pull request opened.
+
+After you make a change to Nammu code (new feature, bug fix, etc...) be sure to add new tests, or update the existing ones if necessary, as appropriate.
