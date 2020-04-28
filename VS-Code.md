@@ -15,3 +15,5 @@ Collect information about how VS Code could be used to underpin a new version of
 
 [Documention for Extension API](https://code.visualstudio.com/api)
 
+
+## Syntax highlighting
