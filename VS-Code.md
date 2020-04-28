@@ -2,6 +2,9 @@
 Collect information about how VS Code could be used to underpin a new version of Nammu (cf. [#176](https://github.com/oracc/nammu/issues/176))
 
 ## Right-to-left support
+[Issue with most of the discussion](https://github.com/microsoft/vscode/issues/11770)
+
+[Similar issue with discussion of possible solution](https://github.com/microsoft/vscode/issues/86667)
 
 ## Extensions
 [Tutorial from VS Code](https://code.visualstudio.com/api/get-started/your-first-extension)
